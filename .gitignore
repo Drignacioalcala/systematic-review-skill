@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Outputs locales (no deben acabar en el repo)
+Publicaciones/
+prisma_output/
+*.xlsx
+*.docx
+master_corpus.json
+project_state.json
+project_config.yaml
+raw_*.json
+raw_*.ris
+*.png.local
