@@ -30,7 +30,7 @@ COLUMNS = [
     "full_text_obtained", "rob_tool", "rob_overall", "included_final",
 ]
 
-SOURCES = ["pubmed", "semantic_scholar", "openalex", "consensus", "wos", "embase"]
+SOURCES = ["pubmed", "semantic_scholar", "openalex", "consensus", "wos", "embase", "cochrane"]
 
 
 def load_all_raw(proj: Path) -> list[dict]:

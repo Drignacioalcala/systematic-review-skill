@@ -59,8 +59,8 @@ Si futuro Claude o el usuario quieren modificar la skill:
 
 ## Próximos pasos prioritarios
 
-1. **Test end-to-end real**: ejecutar contra una RS concreta (idea: PROSPERO 1367220 de prompting ORL como caso piloto, o una RS nueva).
-2. **Selectores Playwright para WoS y Embase**: actualmente descritos en SKILL.md pero no probados contra UI real de Clarivate ni Elsevier. Primer test real revelará si los selectores funcionan o necesitan ajuste.
+1. ~~**Test end-to-end real**~~ ✅ HECHO 2026-05-26 (fases 0→7 contra protocolo PROSPERO real; ver bitácora). Pendiente probar fases 8→14 (RoB, MA, manuscrito, trAIce) con datos reales tras cribado humano.
+2. **Selectores Playwright**: ✅ Embase (embase.com Advanced) y Cochrane CENTRAL probados y funcionando vía proxy institucional. **WoS (Clarivate) sigue sin probar** contra UI real.
 3. **Forest plot real con metafor**: `meta_analysis.R` necesita un `meta_input.csv` que se rellena a mano. Mejorar: que `build_master_xlsx.py` deje una hoja `meta_input` vacía con columnas correctas para acelerar.
 4. **Test con MCP Consensus presente**: comprobar detección automática y degradación si no está.
 
@@ -68,13 +68,18 @@ Si futuro Claude o el usuario quieren modificar la skill:
 
 - `journal_recommender.py` actualmente solo hace una llamada cosmética a JANE — la parseación real del HTML está pendiente. Por ahora entrega un MD con guía manual al usuario. Mejora posible: parser BeautifulSoup del HTML de JANE.
 - `compile_docx.py` no inserta el `prisma_flow.png` automáticamente en el .docx — solo deja un placeholder textual. Mejora: `doc.add_picture(path)` cuando exista.
-- Playwright selectors no testados en vivo.
+- Playwright selectors: Embase + Cochrane CENTRAL testados en vivo (OK); WoS aún no.
 
 ## Bitácora
 
 - **2026-05-16 mañana** — Auditoría de 6 repos existentes (slr-prisma, davila7, prisma-review-tool, academic-research-skills, co-researcher, agent-research-skills). Confirmado que ninguno hace RS "one-prompt" porque no es metodológicamente posible sin sacrificar rigor.
 - **2026-05-16 tarde** — Construcción de v1.0: SKILL.md (14 fases) + 16 scripts + 5 references. Preflight verde. Symlink establecido.
 - **2026-05-16 tarde** — Publicación GitHub público bajo MIT. README extenso paso a paso para hospitales. Documento narrativo `COMO_FUNCIONA.md` para no-técnicos.
+- **2026-05-26** — **Primer test end-to-end real** contra un protocolo PROSPERO ya registrado (RS de educación quirúrgica, 3 bases: PubMed + Embase + Cochrane CENTRAL). Pipeline ejecutado fases 0→7: preflight, init, estrategia, búsquedas, master corpus, dedup, pre-cribado. Resultado: 258 identificados → 177 únicos. **3 bugs encontrados y corregidos:**
+  - `search_pubmed.py`: el año salía vacío. Causa: `art.find(".//PubDate/Year") or art.find(...)` — un Element `<Year>` sin hijos se evalúa como falsy (DeprecationWarning de ElementTree), así que el `or` saltaba al MedlineDate. Fix: comprobar `is None` explícito.
+  - `parse_ris.py`: no recogía el abstract. Causa: rispy mapea la etiqueta RIS `N2` a `notes_abstract`, no a `abstract`. Fix: fallback `e.get("abstract") or e.get("notes_abstract")`. Añadido también `cochrane` como `--source`.
+  - `build_master_xlsx.py`: `cochrane` no estaba en `SOURCES`, así que los RIS de Cochrane se ignoraban. Añadido.
+  - Validado: Embase y Cochrane vía Playwright sobre navegador real con proxy institucional (login del usuario) funcionan. Selectores de Embase Advanced (`/search/advanced`) y export RIS (modal `#modalConfirmControl` → página `/search/download` → enlace records.ris) confirmados. Cochrane Advanced Search → filtro Trials → Export RIS (EndNote/Reference Manager) confirmado.
 
 ## Workflow de release
 

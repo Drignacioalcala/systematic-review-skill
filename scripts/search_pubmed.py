@@ -99,7 +99,9 @@ def parse_efetch_xml(xml_text: str) -> list[dict]:
                 name = (fn.text + " " if fn is not None and fn.text else "") + (ln.text or "")
                 authors.append(name.strip())
 
-        year_el = art.find(".//PubDate/Year") or art.find(".//PubDate/MedlineDate")
+        year_el = art.find(".//PubDate/Year")
+        if year_el is None:
+            year_el = art.find(".//PubDate/MedlineDate")
         year = year_el.text[:4] if year_el is not None and year_el.text else ""
 
         journal_el = art.find(".//Journal/Title")

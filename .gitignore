@@ -20,6 +20,10 @@ venv/
 # Outputs locales (no deben acabar en el repo)
 Publicaciones/
 prisma_output/
+
+# Revisiones sistemáticas reales: datos de equipos, emails, ORCID, estudios no publicados.
+# NUNCA deben publicarse en el repo público. Carpeta de trabajo local exclusivamente.
+REVISIONES SISTEMÁTICAS/
 *.xlsx
 *.docx
 master_corpus.json

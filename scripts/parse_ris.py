@@ -44,7 +44,7 @@ def normalize_ris_entry(e: dict, source: str) -> dict:
         "authors": authors,
         "year": year,
         "journal": (e.get("journal_name") or e.get("secondary_title") or e.get("alternate_title1") or "").strip(),
-        "abstract": (e.get("abstract") or "").strip(),
+        "abstract": (e.get("abstract") or e.get("notes_abstract") or "").strip(),
         "keywords": e.get("keywords") or [],
         "url": (e.get("url") or "").strip(),
     }
@@ -53,7 +53,7 @@ def normalize_ris_entry(e: dict, source: str) -> dict:
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("project_dir")
-    p.add_argument("--source", choices=["wos", "embase"], required=True)
+    p.add_argument("--source", choices=["wos", "embase", "cochrane"], required=True)
     args = p.parse_args()
 
     proj = Path(args.project_dir)
